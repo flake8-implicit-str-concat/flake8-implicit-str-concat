@@ -48,6 +48,19 @@ def test_isc(source_code: str, expected: str) -> None:
     assert expected in results[0][2]
 
 
+@pytest.mark.parametrize(
+    "source_code",
+    [
+        pytest.param('"a" "b", 1\n', id="start-of-file"),
+        pytest.param('x = 1, "a" "b"', id="end-of-file"),
+    ],
+)
+def test_isc004_bare_tuple_at_file_edge(source_code: str) -> None:
+    """Nothing significant before/after the concatenation is not parenthesized."""
+    results = _check(source_code)
+    assert sum("ISC004" in r[2] for r in results) == 1
+
+
 @pytest.mark.skipif(sys.version_info < (3, 14), reason="t-strings require Python 3.14")
 def test_isc004_tstring() -> None:
     """Implicitly concatenated t-strings in a collection trigger ISC004."""
