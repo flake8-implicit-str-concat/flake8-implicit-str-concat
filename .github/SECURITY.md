@@ -1,5 +1,4 @@
 ## Security contact information
 
-To report a security vulnerability, please use the
-[Tidelift security contact](https://tidelift.com/security). Tidelift will coordinate the
-fix and disclosure.
+To report a security vulnerability, report it privately
+[on GitHub](https://github.com/flake8-implicit-str-concat/flake8-implicit-str-concat/security).
